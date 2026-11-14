@@ -12,6 +12,8 @@
     lazygit
     unzip
     git
+    signalbackup-tools
+    signal-export
     bc
     gh
     python3
