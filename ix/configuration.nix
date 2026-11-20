@@ -13,6 +13,7 @@
   imports = [
     ./hardware-configuration.nix
     ./finance.nix
+    ./mathematics.nix
     ./productivity.nix
     ./websites.nix
     ./gaming.nix
