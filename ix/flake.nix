@@ -29,9 +29,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    # zen-browser = {
-    # url = "github:youwen5/zen-browser-flake";
-    # inputs.nixpkgs.follows = "nixpkgs";
+    #zen-browser = {
+    #  url = "github:youwen5/zen-browser-flake";
+    #  inputs.nixpkgs.follows = "nixpkgs";
     #};
     nixpkgs-pinned.url = "github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127";
     nix-doom-emacs-unstraightened = {

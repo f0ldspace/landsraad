@@ -240,7 +240,7 @@
     signal-desktop
     btop
     cryptomator
-    #inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     (pkgs.writeShellScriptBin "trinity" ''
       exec ${inputs.trinity.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/nvim "$@"
     '')
