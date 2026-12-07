@@ -234,6 +234,7 @@
     runelite
     xclip
     plex-desktop
+    plexamp
     yt-dlp
     calibre
     mpv
