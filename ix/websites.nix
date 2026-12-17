@@ -23,7 +23,6 @@ let
     };
 
   webApps = [
-
     {
       name = "Nix-Search";
       url = "https://search.nixos.org";

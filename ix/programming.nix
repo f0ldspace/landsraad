@@ -18,6 +18,7 @@
     gh
     python3
     rustc
+    ollama
     cargo
     cargo-ui
     nodejs_24

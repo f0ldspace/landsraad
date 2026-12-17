@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     #hermes-agent.url = "github:NousResearch/hermes-agent";
     rust-overlay.url = "github:oxalica/rust-overlay";
@@ -10,11 +10,14 @@
     };
     handy.url = "github:cjpais/Handy";
     handy.inputs.nixpkgs.follows = "nixpkgs";
+    # bun2nix evaluates x86_64-darwin, which nixpkgs 26.11 dropped.
+    handy.inputs.bun2nix.inputs.systems.follows = "systems";
+    systems.url = "github:nix-systems/default/future-26.11";
     #sops-nix.url = "github:Mic92/sops-nix";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     flake-utils.url = "github:numtide/flake-utils";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dms-plugin-registry = {
@@ -46,7 +49,7 @@
       };
     };
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       # inputs.nixpkgs.follows = "nixpkgs";  # optional but recommended
     };
   };
@@ -79,10 +82,18 @@
             inputs.dms-plugin-registry.nixosModules.default
             #inputs.sops-nix.nixosModules.sops
             handy.nixosModules.default
-            {
-              programs.handy.enable = true;
-              # Optional: configure typing tool
-            }
+            (
+              { pkgs, ... }:
+              {
+                programs.handy.enable = true;
+                # Handy's flake doesn't list sqlite; on nixpkgs 26.11 it is no longer
+                # pulled in transitively, so linking fails with "cannot find -lsqlite3".
+                programs.handy.package = inputs.handy.packages.x86_64-linux.handy.overrideAttrs (old: {
+                  buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
+                });
+                # Optional: configure typing tool
+              }
+            )
             ./configuration.nix
             inputs.home-manager.nixosModules.home-manager
             {
@@ -103,7 +114,7 @@
             {
               nixpkgs.overlays = [
                 #(import ./overlays/railway-wallet.nix)
-                (import ./overlays/fix-typeguard-sphinx.nix)
+                (import ./overlays/fix-immich-openexr.nix)
               ];
             }
           ];

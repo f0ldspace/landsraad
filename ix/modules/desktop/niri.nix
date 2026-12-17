@@ -80,7 +80,6 @@
 
     # GTK theming support
     gnome-themes-extra
-    gtk-engine-murrine
   ];
 
   # Polkit agent handled by DMS built-in polkit

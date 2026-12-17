@@ -57,13 +57,13 @@
     "x-scheme-handler/unknown" = "helium.desktop";
   };
   services.mullvad-vpn.enable = true;
-  services.mullvad-vpn.package = pkgs.mullvad-vpn;
+  services.mullvad-vpn.gui.enable = true;
   services.udev.extraRules = ''
     # Via/QMK keyboard access
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"
   '';
   hardware.logitech.wireless.enable = true;
-  hardware.logitech.wireless.enableGraphical = true; # pulls in Solaar
+  programs.solaar.enable = true;
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
   boot.kernelParams = [ "btusb.enable_autosuspend=0" ];
@@ -76,9 +76,10 @@
   networking.hostName = "ix"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   system.nixos.label = "landsraad";
-  programs.dms-shell = {
-    enable = true;
-  };
+  programs.dux-shell.enable = true;
+  #programs.dms-shell = {
+  #  enable = true;
+  #};
   networking.networkmanager.enable = true;
   services.tailscale.enable = true;
   time.timeZone = "Europe/London";
@@ -198,8 +199,8 @@
     wget
     wtype
     texliveFull
-    syncthing
-    syncthingtray
+    #syncthing
+    #syncthingtray
     jq
     mat2
     tor-browser

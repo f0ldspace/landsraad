@@ -22,6 +22,7 @@
 
 {
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     name = "BreezeX-RosePine-Linux";
     package = pkgs.rose-pine-cursor;
@@ -38,7 +39,7 @@
     "org/gnome/desktop/interface" = {
       cursor-theme = "BreezeX-RosePine-Linux";
       cursor-size = 24;
-      gtk-theme = "rose-pine-moon";
+      gtk-theme = "adw-gtk3-dark";
       icon-theme = "rose-pine-moon";
       color-scheme = "prefer-dark";
     };
@@ -48,8 +49,8 @@
   gtk = {
     enable = true;
     theme = {
-      name = "rose-pine-moon";
-      package = pkgs.rose-pine-gtk-theme;
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
     };
     iconTheme = {
       name = "rose-pine-moon";
