@@ -6,6 +6,9 @@
     rust-overlay.url = "github:oxalica/rust-overlay";
     railoxide = {
       url = "github:triamazikamno/railoxide";
+      # Mesa from /run/opengl-driver is loaded into this process, so its glibc must
+      # be at least as new as the system one or no Vulkan driver loads.
+      inputs.nixpkgs.follows = "nixpkgs";
       inputs.rust-overlay.follows = "rust-overlay";
     };
     handy.url = "github:cjpais/Handy";
