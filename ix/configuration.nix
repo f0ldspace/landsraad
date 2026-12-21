@@ -173,17 +173,6 @@
     ];
   };
 
-  services.mpdscribble = {
-    enable = true;
-    endpoints = {
-      "last.fm" = {
-        url = "https://post.audioscrobbler.com/";
-        username = "f0ldspace";
-        passwordFile = "/home/f0ld/.lastfm-password";
-      };
-    };
-  };
-
   # NOTE: SOFTWARE
 
   environment.systemPackages = with pkgs; [

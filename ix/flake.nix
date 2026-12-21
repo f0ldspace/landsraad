@@ -115,6 +115,7 @@
               nixpkgs.overlays = [
                 #(import ./overlays/railway-wallet.nix)
                 (import ./overlays/fix-immich-openexr.nix)
+                (import ./overlays/fix-mat2-jxl-orientation.nix)
               ];
             }
           ];

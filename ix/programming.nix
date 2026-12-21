@@ -12,13 +12,10 @@
     lazygit
     unzip
     git
-    signalbackup-tools
-    signal-export
     bc
     gh
     python3
     rustc
-    ollama
     cargo
     cargo-ui
     nodejs_24
