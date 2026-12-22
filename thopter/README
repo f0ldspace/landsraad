@@ -1,0 +1,48 @@
+Aurora NixOS (/etc/nixos)
+=========================
+
+Files
+-----
+- flake.nix   : Flake entry point and Aurora update channel.
+- machine.nix : Installer profile and filesystem UUIDs (keep this file).
+- owner.nix   : Put your own packages, services, and NixOS options here.
+                First boot records disk-rekey cleanup here; user password
+                hashes remain outside the Nix store.
+- flake.lock  : Pins the Aurora commit this system was installed from (5cd44c34d5bf472b426213ef6262881bf5245a72).
+
+Rebuilding after editing owner.nix
+----------------------------------
+  sudo nixos-rebuild switch --flake /etc/nixos#aurora
+
+Use `test` instead of `switch` to try changes without modifying GRUB or
+Stage 2. The `#aurora` output stays available even if you change the hostname.
+
+Updating
+--------
+This system follows the Aurora testing channel (the `channel-testing` branch of
+aurora-silicon/nixos-aurora), which advances only after the signed binary cache holds
+its outputs. To pull and apply the newest update:
+
+  sudo aurora-update
+
+That updates the `aurora` input in flake.lock (verifying the commit is in
+reviewed main history) and runs `nixos-rebuild switch --flake /etc/nixos#aurora`.
+
+Tracking upstream nixpkgs directly
+----------------------------------
+Aurora tracks NixOS/nixpkgs (nixos-unstable) with weekly refreshes.
+If you prefer to manage your own nixpkgs input independently of Aurora,
+import `aurora.nixosModules.hardware` (no global overlay) alongside your
+own `inputs.nixpkgs` — see docs/updates.md in aurora-silicon/nixos-aurora.
+
+Rolling back
+------------
+Choose an earlier generation from the GRUB menu (press Esc at boot), or run:
+
+  sudo nixos-rebuild switch --rollback
+
+Stage 2 boot updates
+--------------------
+Every `nixos-rebuild switch` or `boot` checks and updates `m1n1/` on the EFI
+partition. A new Stage 2 image is tried once and kept only after a healthy
+boot, with the previous image preserved beside it. Nothing updates unattended.
