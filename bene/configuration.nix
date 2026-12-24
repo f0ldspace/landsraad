@@ -165,6 +165,8 @@
     plex-desktop
     vlc
     mpv
+    yt-dlp
+    ffmpeg
 
     libva-utils
     gparted
