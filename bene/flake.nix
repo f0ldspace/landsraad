@@ -44,7 +44,12 @@
             };
           };
           modules = [
-            { nixpkgs.hostPlatform = "x86_64-linux"; }
+            {
+              nixpkgs.hostPlatform = "x86_64-linux";
+              nixpkgs.overlays = [
+                (import ./overlays/fix-mat2-jxl-orientation.nix)
+              ];
+            }
             inputs.nixos-hardware.nixosModules.framework-desktop-amd-ai-max-300-series
             inputs.dms-plugin-registry.nixosModules.default
             ./configuration.nix
