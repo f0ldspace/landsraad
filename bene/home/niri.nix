@@ -130,6 +130,11 @@
     spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
     spawn-at-startup "nm-applet" "--indicator"
 
+    // Java (RuneLite etc.) misdraws/resizes badly on non-reparenting X WMs
+    environment {
+      _JAVA_AWT_WM_NONREPARENTING "1"
+    }
+
     // Cursor
     cursor {
       xcursor-theme "catppuccin-mocha-mauve-cursors"
@@ -188,6 +193,14 @@
       match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
       open-focused false
       default-floating-position x=10 y=10 relative-to="bottom-right"
+    }
+
+    // RuneLite: keep a fixed full-width tile so the client isn't fighting niri over size
+    window-rule {
+      match app-id="^net-runelite-client-RuneLite$"
+      default-column-width { proportion 1.0; }
+      geometry-corner-radius 0
+      clip-to-geometry false
     }
 
 

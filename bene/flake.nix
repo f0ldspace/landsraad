@@ -15,6 +15,15 @@
       url = "github:AvengeMedia/dms-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # RailOxide's own lock pins a rust-overlay too old for its rust-version (1.99.1).
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    railoxide = {
+      url = "github:triamazikamno/railoxide/414376af9cf88bdb9623166a6ecd2770acce2519";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
     nixpkgs-pinned.url = "github:NixOS/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127";
   };
   outputs =

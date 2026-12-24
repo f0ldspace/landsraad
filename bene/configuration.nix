@@ -178,6 +178,7 @@
           hash = "sha256-uyBF0+IWVNQP6EElAJLurf0sH8gx7vtQkiJ3PIvcoUk=";
         };
       })
+    inputs.railoxide.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   networking.firewall.enable = true;

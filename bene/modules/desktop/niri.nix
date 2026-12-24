@@ -69,7 +69,6 @@
     # Wallpaper
     awww
     waypaper
-    linux-wallpaperengine
 
     # Utilities
     brightnessctl
