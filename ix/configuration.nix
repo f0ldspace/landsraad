@@ -213,7 +213,7 @@
     })
     mpd-mpris
     picard
-    (pkgs-unstable.llama-cpp.override { vulkanSupport = true; })
+    (import ./llama-cpp.nix { pkgs = pkgs-unstable; })
     bleachbit
     ffmpegthumbnailer
     satty

@@ -7,8 +7,8 @@
   ...
 }:
 let
-  # Must match your configuration.nix llama-cpp exactly so Nix reuses it (no 2nd build)
-  llamaCpp = pkgs-unstable.llama-cpp.override { vulkanSupport = true; };
+  # Same package as in configuration.nix, so Nix reuses it (no 2nd build)
+  llamaCpp = import ./llama-cpp.nix { pkgs = pkgs-unstable; };
 in
 {
   environment.systemPackages = with pkgs; [
