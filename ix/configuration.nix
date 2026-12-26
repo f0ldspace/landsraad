@@ -162,7 +162,7 @@
     noto-fonts-cjk-serif
 
   ];
-
+  services.clamav.updater.enable = true;
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
   programs.appimage.package = pkgs.appimage-run.override {
@@ -199,6 +199,7 @@
     ungoogled-chromium
     fd
     ripgrep
+    clamav
     pkgs-pinned.bitwarden-desktop
     localsend
     libation
